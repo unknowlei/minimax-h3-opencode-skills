@@ -1,6 +1,6 @@
-# MiniMax H3 OpenCode Skills
+# MiniMax H3 Agent Skills
 
-一套面向 OpenCode 的 MiniMax H3 视频提示词 Skill 系统。它把官方提示词规范、创意导演、模式路由、多镜头规划、最终提示词生成和提示词审查组合成一条完整工作流。
+一套面向 Codex 和 OpenCode 的 MiniMax H3 视频提示词 Skill 系统。它把官方提示词规范、创意导演、模式路由、多镜头规划、最终提示词生成和提示词审查组合成一条完整工作流。
 
 ## 安装
 
@@ -10,14 +10,23 @@
 https://github.com/unknowlei/minimax-h3-opencode-skills
 ```
 
+安装器会根据当前宿主选择全局目录：
+
+| 宿主 | macOS / Linux 全局目录 |
+| --- | --- |
+| Codex | `${CODEX_HOME:-$HOME/.codex}/skills` |
+| OpenCode | `$HOME/.config/opencode/skills` |
+
+六个组合 Skill 与官方 `h3-prompt-writing` 会被安装到同一目录。安装后请新建 Codex 或 OpenCode 会话，以便重新发现 Skill。
+
 可以直接对 AI 说：
 
 ```text
-请安装这个仓库里的全部 OpenCode Skill，并按仓库中的 AGENTS.md 执行：
+请安装这个仓库里的全部 Skill，并按仓库中的 AGENTS.md 执行：
 https://github.com/unknowlei/minimax-h3-opencode-skills
 ```
 
-安装完成后，新建一个 OpenCode 会话，然后说：
+安装完成后，新建一个 Codex 或 OpenCode 会话，然后说：
 
 ```text
 使用 minimax-h3-creative-director 帮我制作一个 MiniMax H3 视频提示词。
@@ -61,7 +70,7 @@ flowchart TD
 - 视频时长达到10秒且用户没有说明单镜头或多镜头时，先询问是否使用多镜头。
 - 多镜头规划必须逐镜执行；所有镜头确认前，不得进入最终提示词生成。
 - 严格的是非题可以有2个选项，其他选择题必须提供至少5个有实际差异的选项。
-- OpenCode 没有“三个问题”的工作流上限；每个阶段按需要提问。
+- 每个阶段按需要提问。如果 Codex 的单次结构化输入上限更低，则分批提问或使用编号文本，不得丢失必需决策。
 
 ## 文档
 
@@ -73,8 +82,24 @@ flowchart TD
 
 ## 验证
 
-项目内置 PowerShell 校验脚本：
+项目内置跨平台 Python 校验器。macOS / Linux 运行：
+
+```bash
+bash tests/validate-skills.sh
+```
+
+也可以直接运行：
+
+```bash
+python3 tests/validate_skills.py
+```
+
+Windows 仍可以使用 PowerShell 校验脚本：
 
 ```powershell
+# PowerShell 7
 pwsh -File .\tests\validate-skills.ps1
+
+# Windows PowerShell 5.1
+powershell -File .\tests\validate-skills.ps1
 ```

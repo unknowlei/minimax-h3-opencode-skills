@@ -28,7 +28,7 @@ Accept free-form natural language as source material, but never return it as the
 
 Before repairing, use the host's structured-choice tool when the prompt is sparse, two or more major creative axes are missing, the intended preservation/result cannot be determined reliably, or the user asks the AI to decide or improvise the direction. This applies even when the existing prompt has no mechanical ambiguity but requires substantial invention to become useful.
 
-In OpenCode, call the built-in `question` tool instead of printing Markdown options. In Codex, use the available structured user-input tool; if unavailable, ask one concise plain-text question.
+In OpenCode, call the built-in `question` tool instead of printing Markdown options. In Codex, use structured user input only when it can represent the required number of questions and options. If the available tool has a lower payload limit or is unavailable, ask concise numbered plain-text questions while preserving the same option-count and recommendation rules.
 
 Ask as many related questions as the current review stage requires; normally 1-5, but three is not a per-call, per-turn, or per-session ceiling. A strict yes/no question may contain exactly two options; every other choice question must contain at least five materially different, feasible options. Put the context-specific recommendation first with `(Recommended)`, explain each choice in one sentence, omit `Other`, and use multiple selection only for combinable decisions. Before every `question` tool call, count the options in the actual payload. If any non-binary choice has fewer than five, do not submit it; expand it with meaningful alternatives or make it open-ended. Do not create near-duplicates merely to reach five.
 

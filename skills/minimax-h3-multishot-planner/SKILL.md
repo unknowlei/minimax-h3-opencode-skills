@@ -40,19 +40,19 @@ Consult `references/shot-choice-library.md` for shot vocabulary and option desig
 
 ## Question Payload Rules
 
-OpenCode does not impose a three-question workflow limit. Use the number of questions required by each state below.
+Use the number of questions required by each state below. In OpenCode, use the built-in `question` tool. In Codex, use structured user input only when it can represent the required payload. If the host's question-count or option-count limit is lower, split the transport into consecutive calls or use concise numbered plain text without leaving the current state.
 
 - A strict yes/no question may contain exactly two options.
 - Every other choice question must contain at least five materially different, feasible options.
 - Put the strongest context-specific recommendation first and append `(Recommended)` to its label.
 - Explain the creative consequence of every option in one concise sentence.
 - Keep every option label within five words; place detail in its description.
-- Do not add `Other`; OpenCode supplies custom input automatically.
+- Do not add `Other` when the host supplies custom input automatically. In plain text, state that the user may provide a custom answer.
 - Do not pad a list with near-duplicates. If five meaningful choices cannot be produced, ask an open-ended question instead of a choice question.
 - Generate content and performance choices from the user's actual subject, assets, genre, duration, and desired outcome. Never present generic placeholders.
 - Use multiple selection only when choices can genuinely coexist.
 
-Before every `question` call, count the options for every question. If a non-binary question has fewer than five options, the payload is invalid: expand it or make that question open-ended before calling the tool.
+Before every structured-choice tool call or numbered plain-text choice, count the options for every question. If a non-binary question has fewer than five options, the payload is invalid: expand it or make that question open-ended before asking.
 
 If the user explicitly prohibits questions, synthesize the complete plan, disclose material assumptions, and ask one binary final confirmation. Otherwise, all states below are mandatory.
 
@@ -89,7 +89,7 @@ Every choice question in this batch requires at least five options. Allocate pro
 
 Maintain `current_shot`, starting at 1. Never combine different shots in one question payload and never jump ahead.
 
-For the current shot, make one `question` call containing the following six questions unless a field was already explicitly fixed by the user:
+For the current shot, collect the following six questions as one logical batch unless a field was already explicitly fixed by the user. Prefer one host tool call when supported; otherwise split them into consecutive transport batches without advancing `current_shot` or asking for shot confirmation until all required answers are received:
 
 1. **Shot content and narrative function**: at least five scene-specific alternatives.
 2. **Shot size and composition**: at least five suitable framing/composition alternatives.
@@ -98,7 +98,7 @@ For the current shot, make one `question` call containing the following six ques
 5. **Opening or entry transition**: at least five opening treatments for Shot 1; at least five cut/transition treatments for later shots.
 6. **Sound focus**: at least five relevant combinations of ambience, Foley, non-verbal vocal sound, dialogue/voice, diegetic sound, and audience-only music.
 
-This six-question per-shot batch is intentional. Do not reduce it to three merely because earlier general H3 questions used three-question batches. Omit only a field the user has already explicitly and unambiguously fixed; do not silently infer a missing field to avoid asking.
+This six-question per-shot batch is intentional at the workflow level, even when host payload limits require multiple transport calls. Do not reduce the required information merely because a host limits one call to three questions. Omit only a field the user has already explicitly and unambiguously fixed; do not silently infer a missing field to avoid asking.
 
 After receiving the batch answers:
 

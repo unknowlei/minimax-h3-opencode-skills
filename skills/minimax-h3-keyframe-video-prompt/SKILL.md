@@ -29,7 +29,7 @@ Always return the exact mode-specific picture-alignment instruction followed by 
 
 Before drafting, use the host's structured-choice tool whenever the eligible pure-keyframe brief is sparse, the intended transformation is underspecified, two or more of duration, motion path, visual treatment, camera strategy, dialogue/sound, or ending behavior are missing, or the user delegates creative direction to the AI.
 
-In OpenCode, call the built-in `question` tool rather than printing Markdown options. In Codex, use the available structured user-input tool; if unavailable, ask one concise plain-text question.
+In OpenCode, call the built-in `question` tool rather than printing Markdown options. In Codex, use structured user input only when it can represent the required number of questions and options. If the available tool has a lower payload limit or is unavailable, ask concise numbered plain-text questions while preserving the same option-count and recommendation rules.
 
 Ask as many related questions as the current decision stage requires; normally 1-5, but three is not a per-call, per-turn, or per-session ceiling. A strict yes/no question may contain exactly two options; every other choice question must contain at least five materially different, feasible options. Put the context-specific recommendation first with `(Recommended)` in its label, explain each consequence in one sentence, omit `Other`, and enable multiple selection only for genuinely combinable choices. Before every `question` tool call, count the options in the actual payload. If any non-binary choice has fewer than five, do not submit it; expand it with meaningful alternatives or make it open-ended. Do not create near-duplicates merely to reach five.
 

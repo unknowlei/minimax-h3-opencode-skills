@@ -36,7 +36,7 @@ After resolving creative questions and the multishot gate, read the selected fin
 
 ## Direction Check
 
-Use OpenCode's `question` tool before drafting whenever any condition below applies:
+Use the host's interactive question mechanism before drafting whenever any condition below applies. In OpenCode, use the built-in `question` tool. In Codex, use structured user input only when it can represent the required payload; otherwise ask concise numbered plain-text questions while preserving the same option-count and recommendation rules.
 
 - The request is short or supplies only a subject plus a basic action.
 - Two or more important creative axes are missing: exact duration, scene/event progression, visual medium/style, camera/edit rhythm, dialogue/voice, sound/music, or ending state.
@@ -51,7 +51,7 @@ Ask as many related questions as the current decision stage requires; normally u
 
 For every H3 choice question, a strict yes/no decision may use exactly two options. Every other choice question must provide at least five materially different, feasible options, with the strongest context-specific recommendation first and `(Recommended)` appended to its label. Explain the consequence of every option, keep each option label within five words, do not add `Other`, and never pad a list with near-duplicates. If five meaningful alternatives cannot be produced, ask an open-ended question instead of a short choice list.
 
-Immediately before every `question` tool call, audit the proposed payload. If any non-binary question has fewer than five options, do not submit it; expand it to at least five meaningful choices or convert it to an open-ended question. This preflight is mandatory.
+Immediately before every structured-choice tool call or numbered plain-text choice, audit the proposed payload. If any non-binary question has fewer than five options, do not submit it; expand it to at least five meaningful choices or convert it to an open-ended question. This preflight is mandatory.
 
 Do not ask whether an ambiguous image should use pure keyframe mode. The routing default already resolves that ambiguity in favor of full-reference consistency.
 
@@ -75,8 +75,8 @@ Loading a Skill with the `skill` tool only places its instructions in context; i
 When multishot is selected, enforce these states in order:
 
 1. `multishot_selected`: load `minimax-h3-multishot-planner`.
-2. `planner_loaded`: the next interactive action must establish shot count. If count was not explicitly supplied, the next tool call must be `question`; do not load a final specialist.
-3. `shot_count_confirmed`: plan Shot 1 through the final shot sequentially. The planner must issue the required per-shot `question` calls and receive answers for each shot.
+2. `planner_loaded`: the next interactive action must establish shot count. If count was not explicitly supplied, ask it through the host-supported transport; do not load a final specialist.
+3. `shot_count_confirmed`: plan Shot 1 through the final shot sequentially. The planner must issue the required per-shot questions through the host-supported transport and receive answers for each shot.
 4. `shots_confirmed`: build the complete `multishot_plan` and ask the final binary confirmation.
 5. `multishot_plan_confirmed`: only now may a text, keyframe, reference, or reviewer Skill be loaded.
 

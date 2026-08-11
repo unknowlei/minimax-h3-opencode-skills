@@ -76,7 +76,7 @@
 ## 9. Interactive direction
 
 - Use a structured-choice tool whenever the brief is sparse, two or more major creative axes are missing, the user supplies only a generic image-motion request, genuine ambiguity remains, or creative control is delegated to the AI.
-- In OpenCode, use the built-in `question` tool rather than printing Markdown choices.
+- In OpenCode, use the built-in `question` tool rather than printing Markdown choices. In Codex, split oversized logical batches across supported calls or use concise numbered plain text without dropping required options.
 - Ask as many related questions as the current stage requires, normally 1-5; three is not a per-call, per-turn, or per-session ceiling. For sparse or delegated briefs, normally ask 3-5 high-impact questions in one batch. A strict yes/no question may have two options; every other choice question must provide at least five materially different, feasible options. Before calling `question`, count the options in the actual payload and do not submit a non-binary choice with fewer than five; expand it or make it open-ended.
 - Put the recommended option first with `(Recommended)`, explain every option, omit `Other`, and allow multiple selection only when choices can combine.
 - Do not interrupt for minor details or defects with one objectively correct repair.

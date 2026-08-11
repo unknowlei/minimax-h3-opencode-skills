@@ -2,6 +2,16 @@
 
 Use this library to create context-specific choices. Do not present every entry at once and do not describe this entire library as an official closed vocabulary.
 
+## Contents
+
+- [Shot Size and Composition](#shot-size-and-composition)
+- [Camera Treatments](#camera-treatments)
+- [Transition and Opening Treatments](#transition-and-opening-treatments)
+- [Narrative Functions](#narrative-functions)
+- [Performance Dimensions](#performance-dimensions)
+- [Sound Focus](#sound-focus)
+- [Timing and Edit Rhythm](#timing-and-edit-rhythm)
+
 ## Shot Size and Composition
 
 - Extreme long shot: environment and scale dominate.
