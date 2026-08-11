@@ -1,5 +1,5 @@
 ---
-name: minimax-h3-reference-video-prompt
+name: h3max-reference-video-prompt
 description: "Default downstream MiniMax H3 specialist for every image-based request unless the user explicitly declares boundary-only first/last frames with no reusable reference role. Use the official six-section full-reference format for character/person/object consistency, scene/style/action/camera/storyboard/voice/audio reference, source-video editing or continuation, ambiguous image roles, ordinary image animation, and prompt-level first/key/last-frame anchoring."
 ---
 
@@ -9,7 +9,7 @@ Convert mixed reference assets and user intent into a traceable six-section full
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. This is the default specialist for any request containing images. Route away only when the user explicitly declares pure first/last boundary roles and no image also carries identity, character, person, object, costume, scene, style, action, camera, composition, or another reusable reference responsibility. Ambiguity stays here. Full-reference may use prompt-level first/key/last-frame anchoring while maintaining consistency.
+New MiniMax H3 requests should enter through `h3max-creative-director`. This is the default specialist for any request containing images. Route away only when the user explicitly declares pure first/last boundary roles and no image also carries identity, character, person, object, costume, scene, style, action, camera, composition, or another reusable reference responsibility. Ambiguity stays here. Full-reference may use prompt-level first/key/last-frame anchoring while maintaining consistency.
 
 ## Official Format Authority
 
@@ -33,7 +33,7 @@ Always return the official six sections in their required order. Never return a 
 
 Before assigning labels or drafting, use the host's structured-choice tool whenever the brief is sparse; gives only an image plus a generic motion request; omits two or more of action progression, scene treatment, preservation priorities, visual style, camera/editing, dialogue/voice, sound/music, or endpoint; leaves a decisive reference responsibility unclear; or asks the AI to improvise.
 
-In OpenCode, call the built-in `question` tool rather than displaying Markdown options. In Codex, use the available structured user-input tool; if unavailable, ask one concise plain-text question.
+In OpenCode, call the built-in `question` tool rather than displaying Markdown options. In Codex, use structured user input only when it can represent the required number of questions and options. If the available tool has a lower payload limit or is unavailable, ask concise numbered plain-text questions while preserving the same option-count and recommendation rules.
 
 Ask as many related questions as the current decision stage requires; normally 1-5, but three is not a per-call, per-turn, or per-session ceiling. A strict yes/no question may contain exactly two options; every other choice question must contain at least five materially different, feasible options. Put the context-specific recommendation first and append `(Recommended)` to its label. Explain the consequence of each choice, omit `Other`, and use multiple selection only when roles can truly be combined. Before every `question` tool call, count the options in the actual payload. If any non-binary choice has fewer than five, do not submit it; expand it with meaningful alternatives or make it open-ended. Do not create near-duplicates merely to reach five.
 

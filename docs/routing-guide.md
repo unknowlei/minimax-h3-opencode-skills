@@ -14,12 +14,12 @@
 
 | 用户条件 | 路由结果 |
 | --- | --- |
-| 只有文字创意、脚本或故事板 | `minimax-h3-text-video-prompt` |
-| 存在人物、角色、物品、场景、风格、动作、镜头或音色参考 | `minimax-h3-reference-video-prompt` |
-| 普通上传图片但用户没有明确声明其仅为首帧或尾帧 | `minimax-h3-reference-video-prompt` |
-| 明确声明图片仅为首帧、尾帧或首尾帧，且不承担参考一致性责任 | `minimax-h3-keyframe-video-prompt` |
-| 已有 H3 提示词需要检查、纠错或重写 | `minimax-h3-prompt-reviewer` |
-| 明确提出多镜头、分镜、切镜、蒙太奇或逐镜设计 | 先进入 `minimax-h3-multishot-planner` |
+| 只有文字创意、脚本或故事板 | `h3max-text-video-prompt` |
+| 存在人物、角色、物品、场景、风格、动作、镜头或音色参考 | `h3max-reference-video-prompt` |
+| 普通上传图片但用户没有明确声明其仅为首帧或尾帧 | `h3max-reference-video-prompt` |
+| 明确声明图片仅为首帧、尾帧或首尾帧，且不承担参考一致性责任 | `h3max-keyframe-video-prompt` |
+| 已有 H3 提示词需要检查、纠错或重写 | `h3max-prompt-reviewer` |
+| 明确提出多镜头、分镜、切镜、蒙太奇或逐镜设计 | 先进入 `h3max-multishot-planner` |
 | 时长达到10秒且未说明单镜头或多镜头 | 先询问是否启用多镜头 |
 
 ## 图片路由原则

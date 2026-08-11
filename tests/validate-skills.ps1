@@ -3,13 +3,15 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $skillsRoot = Join-Path $repoRoot 'skills'
 $expectedSkills = @(
-    'minimax-h3-creative-director',
-    'minimax-h3-multishot-planner',
-    'minimax-h3-text-video-prompt',
-    'minimax-h3-reference-video-prompt',
-    'minimax-h3-keyframe-video-prompt',
-    'minimax-h3-prompt-reviewer'
+    'h3max-creative-director',
+    'h3max-multishot-planner',
+    'h3max-text-video-prompt',
+    'h3max-reference-video-prompt',
+    'h3max-keyframe-video-prompt',
+    'h3max-prompt-reviewer'
 )
+$legacySkillPattern = 'minimax-h3-(?:creative-director|multishot-planner|text-video-prompt|reference-video-prompt|keyframe-video-prompt|prompt-reviewer)'
+$textExtensions = @('.json', '.md', '.ps1', '.py', '.sh', '.yaml', '.yml')
 
 function Assert-True {
     param(
@@ -27,10 +29,29 @@ function Read-Utf8 {
     return Get-Content -LiteralPath $Path -Raw -Encoding UTF8
 }
 
+function Get-LineCount {
+    param([Parameter(Mandatory)] [string] $Text)
+    if ($Text.Length -eq 0) {
+        return 0
+    }
+    $count = [regex]::Matches($Text, "`n").Count
+    if (-not $Text.EndsWith("`n")) {
+        $count += 1
+    }
+    return $count
+}
+
 Write-Host 'Validating skill structure...'
 
-$actualSkills = @(Get-ChildItem -LiteralPath $skillsRoot -Directory | Sort-Object Name)
+$actualSkills = @(
+    Get-ChildItem -LiteralPath $skillsRoot -Directory -Force |
+        Where-Object { -not $_.Name.StartsWith('.') } |
+        Sort-Object Name
+)
 Assert-True ($actualSkills.Count -eq $expectedSkills.Count) "Expected $($expectedSkills.Count) bundled skills, found $($actualSkills.Count)."
+$actualSkillNames = @($actualSkills | ForEach-Object { $_.Name })
+$nameDifferences = @(Compare-Object -ReferenceObject @($expectedSkills | Sort-Object) -DifferenceObject @($actualSkillNames | Sort-Object) -CaseSensitive)
+Assert-True ($nameDifferences.Count -eq 0) "Bundled skill directory names do not match the expected set."
 
 foreach ($skillName in $expectedSkills) {
     $skillRoot = Join-Path $skillsRoot $skillName
@@ -41,23 +62,45 @@ foreach ($skillName in $expectedSkills) {
     Assert-True (Test-Path -LiteralPath $skillFile -PathType Leaf) "Missing $skillName/SKILL.md."
     Assert-True (Test-Path -LiteralPath $agentFile -PathType Leaf) "Missing $skillName/agents/openai.yaml."
     Assert-True (Test-Path -LiteralPath $referencesRoot -PathType Container) "Missing $skillName/references."
-    Assert-True (@(Get-ChildItem -LiteralPath $referencesRoot -File).Count -gt 0) "No reference file found for $skillName."
+    $referenceFiles = @(
+        Get-ChildItem -LiteralPath $referencesRoot -File -Force |
+            Where-Object { -not $_.Name.StartsWith('.') }
+    )
+    Assert-True ($referenceFiles.Count -gt 0) "No reference file found for $skillName."
 
     $content = Read-Utf8 $skillFile
+    $agentContent = Read-Utf8 $agentFile
     Assert-True ($content.StartsWith("---`n") -or $content.StartsWith("---`r`n")) "$skillName has invalid YAML frontmatter start."
-    $nameLine = @($content -split "`r?`n" | Where-Object { $_ -match '^name:\s*' }) | Select-Object -First 1
-    $declaredName = ($nameLine -replace '^name:\s*', '').Trim().Trim('"').Trim("'")
-    Assert-True ($declaredName -eq $skillName) "$skillName frontmatter name does not match its directory."
-    Assert-True ($content -match '(?m)^description:\s*.+$') "$skillName is missing a frontmatter description."
+    $nameLine = @($content -split "`r?`n" | Where-Object { $_ -cmatch '^name:\s*' }) | Select-Object -First 1
+    $declaredName = ($nameLine -creplace '^name:\s*', '').Trim().Trim('"').Trim("'")
+    Assert-True ($declaredName -ceq $skillName) "$skillName frontmatter name does not match its directory."
+    Assert-True ($content -cmatch '(?m)^description:\s*.+$') "$skillName is missing a frontmatter description."
     Assert-True ($content -match '(?i)at least five') "$skillName does not enforce at least five non-binary options."
+    Assert-True ((Get-LineCount -Text $content) -lt 500) "$skillName/SKILL.md must stay under 500 lines."
+    Assert-True ($content.Contains('In Codex')) "$skillName is missing Codex question-transport guidance."
+    Assert-True ($agentContent.Contains("`$$skillName")) "$skillName/agents/openai.yaml must invoke `$$skillName."
+}
+
+Write-Host 'Checking for legacy skill identifiers...'
+
+$textFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Force |
+    Where-Object {
+        $_.FullName -notmatch '[\\/]\.git[\\/]' -and
+        $textExtensions -contains $_.Extension.ToLowerInvariant()
+    }
+
+foreach ($file in $textFiles) {
+    $content = Read-Utf8 $file.FullName
+    $legacyMatch = [regex]::Match($content, $legacySkillPattern)
+    Assert-True (-not $legacyMatch.Success) "Legacy skill identifier '$($legacyMatch.Value)' found in $($file.FullName)."
 }
 
 Write-Host 'Validating cross-skill workflow guards...'
 
-$director = Read-Utf8 (Join-Path $skillsRoot 'minimax-h3-creative-director\SKILL.md')
-$planner = Read-Utf8 (Join-Path $skillsRoot 'minimax-h3-multishot-planner\SKILL.md')
+$director = Read-Utf8 (Join-Path $skillsRoot 'h3max-creative-director\SKILL.md')
+$planner = Read-Utf8 (Join-Path $skillsRoot 'h3max-multishot-planner\SKILL.md')
 
-foreach ($skillName in $expectedSkills | Where-Object { $_ -ne 'minimax-h3-creative-director' }) {
+foreach ($skillName in $expectedSkills | Where-Object { $_ -ne 'h3max-creative-director' }) {
     Assert-True ($director.Contains($skillName)) "Director does not reference downstream skill $skillName."
 }
 
@@ -70,7 +113,7 @@ Assert-True ($planner.Contains('multishot_plan_status: confirmed')) 'Planner is 
 
 Write-Host 'Checking for obsolete question limits...'
 
-$markdownFiles = Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Filter '*.md'
+$markdownFiles = Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Force -Filter '*.md'
 $obsoletePatterns = @(
     'Ask 1-3',
     'ask 1-3',

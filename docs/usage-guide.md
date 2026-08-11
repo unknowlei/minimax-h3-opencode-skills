@@ -5,7 +5,7 @@
 每次新任务都从总导演开始：
 
 ```text
-使用 minimax-h3-creative-director 帮我制作 MiniMax H3 视频提示词。
+使用 h3max-creative-director 帮我制作 MiniMax H3 视频提示词。
 ```
 
 然后提供你已经确定的信息，例如：
@@ -42,7 +42,7 @@
 ## 审查已有提示词
 
 ```text
-使用 minimax-h3-creative-director 和 minimax-h3-prompt-reviewer 检查下面的提示词，修复结构、时间线、运镜和声音问题。
+使用 h3max-creative-director 和 h3max-prompt-reviewer 检查下面的提示词，修复结构、时间线、运镜和声音问题。
 ```
 
 Reviewer 默认输出修复后的英文 H3 提示词，并附带中文说明或翻译。

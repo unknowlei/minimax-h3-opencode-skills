@@ -1,6 +1,6 @@
 ---
-name: minimax-h3-text-video-prompt
-description: "Downstream MiniMax H3 specialist for professional text-to-video (T2VA) prompts using the official three-field format. Use after minimax-h3-creative-director routes a request with no image, video, or audio reference asset, or when this skill is explicitly invoked for a text-only idea, script, or storyboard requiring an audiovisual timeline and Chinese translation."
+name: h3max-text-video-prompt
+description: "Downstream MiniMax H3 specialist for professional text-to-video (T2VA) prompts using the official three-field format. Use after h3max-creative-director routes a request with no image, video, or audio reference asset, or when this skill is explicitly invoked for a text-only idea, script, or storyboard requiring an audiovisual timeline and Chinese translation."
 ---
 
 # MiniMax H3 Text-to-Video Prompt
@@ -9,7 +9,7 @@ Turn a text-only video concept into a precise MiniMax H3 T2VA timeline. Write ob
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. If invoked directly, apply the official authority below and proceed without requiring a second routing round. Redirect to the keyframe or full-reference specialist when supplied assets materially control the result.
+New MiniMax H3 requests should enter through `h3max-creative-director`. If invoked directly, apply the official authority below and proceed without requiring a second routing round. Redirect to the keyframe or full-reference specialist when supplied assets materially control the result.
 
 ## Official Format Authority
 
@@ -35,9 +35,9 @@ Before drafting, use the host's structured-choice tool when any of these conditi
 - The user says to improvise, decide freely, surprise them, or let the AI choose.
 - Duration, visual treatment, action intensity, camera rhythm, or sound direction would substantially change the result.
 
-In OpenCode, call the built-in `question` tool rather than printing Markdown options. In Codex, use the available structured user-input tool; if none is available, ask one concise plain-text question.
+In OpenCode, call the built-in `question` tool rather than printing Markdown options. In Codex, use structured user input only when it can represent the required number of questions and options. If the available tool has a lower payload limit or is unavailable, ask concise numbered plain-text questions while preserving the same option-count and recommendation rules.
 
-Ask as many related questions as the current decision stage requires; normally 1-5, but three is not a per-call, per-turn, or per-session ceiling. A strict yes/no question may contain exactly two options; every other choice question must contain at least five materially different, feasible options. Put the context-specific recommendation first and suffix its label with `(Recommended)`. Give every option a one-sentence consequence. Do not add `Other`; OpenCode supplies custom input automatically. Use multiple selection only when choices can genuinely be combined. Before every `question` tool call, count the options in the actual payload. If any non-binary choice has fewer than five, do not submit it; expand it with meaningful alternatives or make it open-ended. Do not create near-duplicates merely to reach five.
+Ask as many related questions as the current decision stage requires; normally 1-5, but three is not a per-call, per-turn, or per-session ceiling. A strict yes/no question may contain exactly two options; every other choice question must contain at least five materially different, feasible options. Put the context-specific recommendation first and suffix its label with `(Recommended)`. Give every option a one-sentence consequence. Do not add `Other` when the host supplies custom input automatically; in plain text, state that the user may provide a custom answer. Use multiple selection only when choices can genuinely be combined. Before every structured-choice tool call or numbered plain-text choice, count the options in the actual payload. If any non-binary choice has fewer than five, do not submit it; expand it with meaningful alternatives or make it open-ended. Do not create near-duplicates merely to reach five.
 
 Prefer questions about:
 
