@@ -25,14 +25,14 @@ This contract does not define a Codex project-local target. If the user requests
 6. Stage the official dependency and all six bundled skills as seven sibling directories. Do not add an extra repository or `skills/` nesting level.
 7. Confirm that these seven staged files exist before changing the target:
    - `<stage>/h3-prompt-writing/SKILL.md`
-   - `<stage>/minimax-h3-creative-director/SKILL.md`
-   - `<stage>/minimax-h3-multishot-planner/SKILL.md`
-   - `<stage>/minimax-h3-text-video-prompt/SKILL.md`
-   - `<stage>/minimax-h3-reference-video-prompt/SKILL.md`
-   - `<stage>/minimax-h3-keyframe-video-prompt/SKILL.md`
-   - `<stage>/minimax-h3-prompt-reviewer/SKILL.md`
-8. Before replacing an existing same-name skill, create a timestamped backup beside it. Do not delete unrelated skills.
-9. Copy all seven staged sibling directories into the selected host's skills target, then confirm the same seven `SKILL.md` files exist there. Do not link the global target to a temporary staging directory.
+   - `<stage>/h3max-creative-director/SKILL.md`
+   - `<stage>/h3max-multishot-planner/SKILL.md`
+   - `<stage>/h3max-text-video-prompt/SKILL.md`
+   - `<stage>/h3max-reference-video-prompt/SKILL.md`
+   - `<stage>/h3max-keyframe-video-prompt/SKILL.md`
+   - `<stage>/h3max-prompt-reviewer/SKILL.md`
+8. Inspect the target for the six predecessor `minimax-h3-*` directories. Treat each as the predecessor of its matching `h3max-*` skill, move it to a timestamped backup outside the active discovery root, and report the backup path. Do not leave both generations active. Before replacing an existing same-name `h3max-*` skill, create the same kind of recoverable backup. Do not delete unrelated skills.
+9. Copy all seven staged sibling directories into the selected host's skills target, then confirm the same seven `SKILL.md` files exist there and none of the six predecessor directories remains active. Do not link the global target to a temporary staging directory.
 10. If the selected host is OpenCode and `opencode` is available, run `opencode debug skill` and verify that all seven names are discovered. For Codex, verify the seven installed paths and tell the user that discovery occurs in a new session.
 11. Report the exact target directory, installed skill names, backup paths, and validation result.
 12. Tell the user to start a new Codex or OpenCode session so previously loaded skill content is not reused.

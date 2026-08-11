@@ -19,6 +19,8 @@ https://github.com/unknowlei/minimax-h3-opencode-skills
 
 六个组合 Skill 与官方 `h3-prompt-writing` 会被安装到同一目录。安装后请新建 Codex 或 OpenCode 会话，以便重新发现 Skill。
 
+从旧版升级时，安装器会把六个 `minimax-h3-*` 前代目录移到带时间戳的备份位置，避免新旧 Skill 同时生效。已保存的提示词、脚本或配置也需要把旧标识符更新为对应的 `h3max-*` 名称；官方依赖 `h3-prompt-writing` 不改名。
+
 可以直接对 AI 说：
 
 ```text
@@ -29,7 +31,7 @@ https://github.com/unknowlei/minimax-h3-opencode-skills
 安装完成后，新建一个 Codex 或 OpenCode 会话，然后说：
 
 ```text
-使用 minimax-h3-creative-director 帮我制作一个 MiniMax H3 视频提示词。
+使用 h3max-creative-director 帮我制作一个 MiniMax H3 视频提示词。
 ```
 
 ## Skill 组成
@@ -37,12 +39,12 @@ https://github.com/unknowlei/minimax-h3-opencode-skills
 | Skill | 职责 |
 | --- | --- |
 | `h3-prompt-writing` | MiniMax 官方提示词结构规范，由安装 AI 从官方仓库获取 |
-| `minimax-h3-creative-director` | 所有 MiniMax H3 请求的总入口，负责提问、模式判断和路由 |
-| `minimax-h3-multishot-planner` | 对多镜头视频逐镜询问、规划、确认并输出镜头计划 |
-| `minimax-h3-text-video-prompt` | 生成纯文字 T2VA 提示词 |
-| `minimax-h3-reference-video-prompt` | 处理人物、物品、场景、风格、动作、音色等参考一致性需求 |
-| `minimax-h3-keyframe-video-prompt` | 处理明确的纯首帧、首尾帧和尾帧边界控制需求 |
-| `minimax-h3-prompt-reviewer` | 检查、修复和重写已有 H3 提示词 |
+| `h3max-creative-director` | 所有 MiniMax H3 请求的总入口，负责提问、模式判断和路由 |
+| `h3max-multishot-planner` | 对多镜头视频逐镜询问、规划、确认并输出镜头计划 |
+| `h3max-text-video-prompt` | 生成纯文字 T2VA 提示词 |
+| `h3max-reference-video-prompt` | 处理人物、物品、场景、风格、动作、音色等参考一致性需求 |
+| `h3max-keyframe-video-prompt` | 处理明确的纯首帧、首尾帧和尾帧边界控制需求 |
+| `h3max-prompt-reviewer` | 检查、修复和重写已有 H3 提示词 |
 
 ## 工作流程
 

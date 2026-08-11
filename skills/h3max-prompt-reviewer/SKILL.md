@@ -1,6 +1,6 @@
 ---
-name: minimax-h3-prompt-reviewer
-description: "Downstream MiniMax H3 specialist that audits, repairs, and rewrites T2VA, I2VA, FL2VA, L2VA, and full-reference prompts into an official structured format. Use after minimax-h3-creative-director routes an existing prompt for diagnosis or repair, or when explicitly invoked for formatting, timeline, camera, dialogue, sound, reference-label, retention, keyframe, contradiction, limit, or bilingual-output problems."
+name: h3max-prompt-reviewer
+description: "Downstream MiniMax H3 specialist that audits, repairs, and rewrites T2VA, I2VA, FL2VA, L2VA, and full-reference prompts into an official structured format. Use after h3max-creative-director routes an existing prompt for diagnosis or repair, or when explicitly invoked for formatting, timeline, camera, dialogue, sound, reference-label, retention, keyframe, contradiction, limit, or bilingual-output problems."
 ---
 
 # MiniMax H3 Prompt Reviewer
@@ -9,7 +9,7 @@ Review the supplied prompt against MiniMax H3's base or full-reference format, t
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. If invoked directly, apply the official authority below, identify the intended mode, and repair the prompt without requiring a separate routing response.
+New MiniMax H3 requests should enter through `h3max-creative-director`. If invoked directly, apply the official authority below, identify the intended mode, and repair the prompt without requiring a separate routing response.
 
 ## Official Format Authority
 

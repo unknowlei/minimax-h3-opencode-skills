@@ -12,13 +12,19 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_ROOT = REPO_ROOT / "skills"
 EXPECTED_SKILLS = (
-    "minimax-h3-creative-director",
-    "minimax-h3-multishot-planner",
-    "minimax-h3-text-video-prompt",
-    "minimax-h3-reference-video-prompt",
-    "minimax-h3-keyframe-video-prompt",
-    "minimax-h3-prompt-reviewer",
+    "h3max-creative-director",
+    "h3max-multishot-planner",
+    "h3max-text-video-prompt",
+    "h3max-reference-video-prompt",
+    "h3max-keyframe-video-prompt",
+    "h3max-prompt-reviewer",
 )
+LEGACY_SKILL_PATTERN = re.compile(
+    r"minimax-h3-(?:creative-director|multishot-planner|"
+    r"text-video-prompt|reference-video-prompt|"
+    r"keyframe-video-prompt|prompt-reviewer)"
+)
+TEXT_EXTENSIONS = {".json", ".md", ".ps1", ".py", ".sh", ".yaml", ".yml"}
 
 
 def require(condition: bool, message: str) -> None:
@@ -62,6 +68,7 @@ def validate_structure() -> None:
         )
 
         content = read_utf8(skill_file)
+        agent_content = read_utf8(agent_file)
         require(content.startswith("---\n") or content.startswith("---\r\n"), f"{skill_name} has invalid YAML frontmatter start.")
         name_match = re.search(r"^name:\s*(.+?)\s*$", content, flags=re.MULTILINE)
         require(name_match is not None, f"{skill_name} is missing a frontmatter name.")
@@ -71,15 +78,27 @@ def validate_structure() -> None:
         require(re.search(r"at least five", content, flags=re.IGNORECASE) is not None, f"{skill_name} does not enforce at least five non-binary options.")
         require(len(content.splitlines()) < 500, f"{skill_name}/SKILL.md must stay under 500 lines.")
         require("In Codex" in content, f"{skill_name} is missing Codex question-transport guidance.")
+        require(f"${skill_name}" in agent_content, f"{skill_name}/agents/openai.yaml must invoke ${skill_name}.")
+
+
+def validate_no_legacy_skill_ids() -> None:
+    print("Checking for legacy skill identifiers...")
+    for path in REPO_ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in TEXT_EXTENSIONS:
+            continue
+        content = read_utf8(path)
+        match = LEGACY_SKILL_PATTERN.search(content)
+        if match is not None:
+            raise AssertionError(f"Legacy skill identifier {match.group(0)!r} found in {path}.")
 
 
 def validate_workflow_guards() -> None:
     print("Validating cross-skill workflow guards...")
-    director = read_utf8(SKILLS_ROOT / "minimax-h3-creative-director" / "SKILL.md")
-    planner = read_utf8(SKILLS_ROOT / "minimax-h3-multishot-planner" / "SKILL.md")
+    director = read_utf8(SKILLS_ROOT / "h3max-creative-director" / "SKILL.md")
+    planner = read_utf8(SKILLS_ROOT / "h3max-multishot-planner" / "SKILL.md")
 
     for skill_name in EXPECTED_SKILLS:
-        if skill_name != "minimax-h3-creative-director":
+        if skill_name != "h3max-creative-director":
             require(skill_name in director, f"Director does not reference downstream skill {skill_name}.")
 
     require("the next interactive action must establish shot count" in director, "Director does not force shot-count questioning after planner load.")
@@ -124,6 +143,7 @@ def validate_question_policy() -> None:
 def main() -> int:
     try:
         validate_structure()
+        validate_no_legacy_skill_ids()
         validate_workflow_guards()
         validate_question_policy()
     except (AssertionError, OSError, UnicodeError, json.JSONDecodeError) as error:

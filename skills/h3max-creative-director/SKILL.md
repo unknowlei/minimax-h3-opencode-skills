@@ -1,5 +1,5 @@
 ---
-name: minimax-h3-creative-director
+name: h3max-creative-director
 description: "Primary mandatory entrypoint for every MiniMax H3 video-generation request. Use before any other H3 skill for creation, animation, extension, editing, restyling, reference, or prompt review. It reads the official h3-prompt-writing specification, defaults image-based work to full-reference consistency, permits pure keyframe mode only for explicitly declared boundary-only images, and enforces a non-skippable multishot question workflow for explicit multishot requests or accepted 10-second-plus proposals before routing to the final formatting specialist."
 ---
 
@@ -22,13 +22,13 @@ Treat the official `h3-prompt-writing` files as canonical for prompt syntax. Tre
 
 Choose exactly one final prompt-format specialist:
 
-- No reference assets, or text/script/storyboard only -> `minimax-h3-text-video-prompt`.
-- Pure keyframe exception -> `minimax-h3-keyframe-video-prompt` only when all conditions are true: the user explicitly calls each relevant image a literal first frame, last frame, or first-and-last-frame pair; the images serve only as boundary frames; and no image is expected to preserve or reference a character, identity, person, object, costume, scene, style, voice, action, camera, or other reusable trait.
-- Default for every other request containing an image -> `minimax-h3-reference-video-prompt`, including ambiguous image roles, ordinary image animation, character/person/object consistency, and any request where a boundary image also supplies reusable visual identity or content.
-- Mixed images/videos/audio, source-video editing, continuation, voice/audio control, or any other reference relationship -> `minimax-h3-reference-video-prompt`.
-- Existing prompt that must be checked, repaired, converted, or polished -> `minimax-h3-prompt-reviewer`.
+- No reference assets, or text/script/storyboard only -> `h3max-text-video-prompt`.
+- Pure keyframe exception -> `h3max-keyframe-video-prompt` only when all conditions are true: the user explicitly calls each relevant image a literal first frame, last frame, or first-and-last-frame pair; the images serve only as boundary frames; and no image is expected to preserve or reference a character, identity, person, object, costume, scene, style, voice, action, camera, or other reusable trait.
+- Default for every other request containing an image -> `h3max-reference-video-prompt`, including ambiguous image roles, ordinary image animation, character/person/object consistency, and any request where a boundary image also supplies reusable visual identity or content.
+- Mixed images/videos/audio, source-video editing, continuation, voice/audio control, or any other reference relationship -> `h3max-reference-video-prompt`.
+- Existing prompt that must be checked, repaired, converted, or polished -> `h3max-prompt-reviewer`.
 
-`minimax-h3-multishot-planner` is an optional planning subskill, not a competing final specialist. Invoke it before the selected text, keyframe, or reference specialist when the multishot gate below requires it. Pass its confirmed shot plan to the final specialist as binding creative input.
+`h3max-multishot-planner` is an optional planning subskill, not a competing final specialist. Invoke it before the selected text, keyframe, or reference specialist when the multishot gate below requires it. Pass its confirmed shot plan to the final specialist as binding creative input.
 
 Apply reference-consistency priority. Do not route to pure keyframe mode merely because there are one or two images, because the user says "animate this image," or because a first/last-frame interpretation seems plausible. If any pure-keyframe condition is absent or uncertain, route to full-reference without asking the user to downgrade. Full-reference can express a referenced image as a prompt-level first, key, or last frame while preserving character and object consistency.
 
@@ -59,10 +59,10 @@ Do not ask whether an ambiguous image should use pure keyframe mode. The routing
 
 Resolve this gate after effective duration is known and before invoking the final prompt-format specialist:
 
-- If the user explicitly requests multiple shots, scenes, cuts, montage, a sequence, or shot-by-shot design, invoke `minimax-h3-multishot-planner` directly without asking whether multishot is desired.
+- If the user explicitly requests multiple shots, scenes, cuts, montage, a sequence, or shot-by-shot design, invoke `h3max-multishot-planner` directly without asking whether multishot is desired.
 - If the user explicitly requests one continuous shot, one take, or no cuts, skip the multishot planner regardless of duration.
 - If duration is at least 10 seconds and the user has not expressed a single-shot or multishot preference, ask one binary question: whether to use a multishot structure. Recommend yes or no according to action density, continuity risk, and the user's goal rather than always recommending multishot.
-- If the user accepts, invoke `minimax-h3-multishot-planner`; if the user declines, record a single-shot constraint and continue.
+- If the user accepts, invoke `h3max-multishot-planner`; if the user declines, record a single-shot constraint and continue.
 - If duration is below 10 seconds and no multishot preference is stated, do not ask this gate question and continue without the planner.
 - If duration is unknown, resolve duration first, then evaluate the gate. Exactly 10 seconds counts as at least 10 seconds.
 
@@ -70,17 +70,17 @@ The planner must first ask shot count, then plan every shot interactively. Once 
 
 ### Non-skippable multishot state machine
 
-Loading a Skill with the `skill` tool only places its instructions in context; it does not execute that Skill. Never treat `skill({ name: "minimax-h3-multishot-planner" })` as completion of multishot planning.
+Loading a Skill with the `skill` tool only places its instructions in context; it does not execute that Skill. Never treat `skill({ name: "h3max-multishot-planner" })` as completion of multishot planning.
 
 When multishot is selected, enforce these states in order:
 
-1. `multishot_selected`: load `minimax-h3-multishot-planner`.
+1. `multishot_selected`: load `h3max-multishot-planner`.
 2. `planner_loaded`: the next interactive action must establish shot count. If count was not explicitly supplied, ask it through the host-supported transport; do not load a final specialist.
 3. `shot_count_confirmed`: plan Shot 1 through the final shot sequentially. The planner must issue the required per-shot questions through the host-supported transport and receive answers for each shot.
 4. `shots_confirmed`: build the complete `multishot_plan` and ask the final binary confirmation.
 5. `multishot_plan_confirmed`: only now may a text, keyframe, reference, or reviewer Skill be loaded.
 
-Hard blocker: while multishot is selected, do not load or invoke `minimax-h3-text-video-prompt`, `minimax-h3-keyframe-video-prompt`, `minimax-h3-reference-video-prompt`, or `minimax-h3-prompt-reviewer` until a complete confirmed `multishot_plan` exists in the conversation. If the planner was loaded but no shot questions were asked, remain in `planner_loaded`; do not advance.
+Hard blocker: while multishot is selected, do not load or invoke `h3max-text-video-prompt`, `h3max-keyframe-video-prompt`, `h3max-reference-video-prompt`, or `h3max-prompt-reviewer` until a complete confirmed `multishot_plan` exists in the conversation. If the planner was loaded but no shot questions were asked, remain in `planner_loaded`; do not advance.
 
 ## Creative Brief
 

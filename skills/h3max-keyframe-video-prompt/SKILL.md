@@ -1,6 +1,6 @@
 ---
-name: minimax-h3-keyframe-video-prompt
-description: "Narrow downstream MiniMax H3 specialist for pure I2VA, FL2VA, and L2VA boundary-frame prompts. Use only after minimax-h3-creative-director verifies that the user explicitly declared the images as literal first/last frames and that they have no character, identity, person, object, costume, scene, style, voice, action, camera, or other reusable reference responsibility. Otherwise use full-reference consistency, even when first/last-frame semantics are desired."
+name: h3max-keyframe-video-prompt
+description: "Narrow downstream MiniMax H3 specialist for pure I2VA, FL2VA, and L2VA boundary-frame prompts. Use only after h3max-creative-director verifies that the user explicitly declared the images as literal first/last frames and that they have no character, identity, person, object, costume, scene, style, voice, action, camera, or other reusable reference responsibility. Otherwise use full-reference consistency, even when first/last-frame semantics are desired."
 ---
 
 # MiniMax H3 Keyframe Video Prompt
@@ -9,7 +9,7 @@ Design a continuous visual path from or toward concrete boundary frames. Treat a
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. Use this skill only for explicitly declared boundary-only images. If the user did not explicitly say first frame, last frame, starting frame, ending frame, or an equivalent literal boundary role, use `minimax-h3-reference-video-prompt`. If any image also defines or preserves a character, identity, person, object, costume, scene, style, voice, action, camera, composition, or other reusable trait, use full-reference even if the user also calls it a first or last frame.
+New MiniMax H3 requests should enter through `h3max-creative-director`. Use this skill only for explicitly declared boundary-only images. If the user did not explicitly say first frame, last frame, starting frame, ending frame, or an equivalent literal boundary role, use `h3max-reference-video-prompt`. If any image also defines or preserves a character, identity, person, object, costume, scene, style, voice, action, camera, composition, or other reusable trait, use full-reference even if the user also calls it a first or last frame.
 
 ## Official Format Authority
 
@@ -48,9 +48,9 @@ For a sparse or delegated brief, ask enough high-impact questions in one batch t
 - Explicit first-and-last-frame pair with no reusable reference role -> FL2VA.
 - Explicit last-frame-only image with no reusable reference role -> L2VA.
 
-If boundary wording is absent, ambiguous, or merely inferred, do not ask the user to confirm this specialist. Route directly to `minimax-h3-reference-video-prompt`.
+If boundary wording is absent, ambiguous, or merely inferred, do not ask the user to confirm this specialist. Route directly to `h3max-reference-video-prompt`.
 
-If the same boundary image or any other asset must also control identity, character, object, action, style, scene, sound, editing, or pacing, use `minimax-h3-reference-video-prompt` and express the first/last-frame relationship inside the full-reference prompt. Do not mix API `first_frame`/`last_frame` roles with `reference_*` roles.
+If the same boundary image or any other asset must also control identity, character, object, action, style, scene, sound, editing, or pacing, use `h3max-reference-video-prompt` and express the first/last-frame relationship inside the full-reference prompt. Do not mix API `first_frame`/`last_frame` roles with `reference_*` roles.
 
 ## Workflow
 

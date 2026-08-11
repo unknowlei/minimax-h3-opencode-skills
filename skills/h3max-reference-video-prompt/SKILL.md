@@ -1,5 +1,5 @@
 ---
-name: minimax-h3-reference-video-prompt
+name: h3max-reference-video-prompt
 description: "Default downstream MiniMax H3 specialist for every image-based request unless the user explicitly declares boundary-only first/last frames with no reusable reference role. Use the official six-section full-reference format for character/person/object consistency, scene/style/action/camera/storyboard/voice/audio reference, source-video editing or continuation, ambiguous image roles, ordinary image animation, and prompt-level first/key/last-frame anchoring."
 ---
 
@@ -9,7 +9,7 @@ Convert mixed reference assets and user intent into a traceable six-section full
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. This is the default specialist for any request containing images. Route away only when the user explicitly declares pure first/last boundary roles and no image also carries identity, character, person, object, costume, scene, style, action, camera, composition, or another reusable reference responsibility. Ambiguity stays here. Full-reference may use prompt-level first/key/last-frame anchoring while maintaining consistency.
+New MiniMax H3 requests should enter through `h3max-creative-director`. This is the default specialist for any request containing images. Route away only when the user explicitly declares pure first/last boundary roles and no image also carries identity, character, person, object, costume, scene, style, action, camera, composition, or another reusable reference responsibility. Ambiguity stays here. Full-reference may use prompt-level first/key/last-frame anchoring while maintaining consistency.
 
 ## Official Format Authority
 

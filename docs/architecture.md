@@ -10,7 +10,7 @@
 
 ### 2. 导演与路由层
 
-`minimax-h3-creative-director` 是所有 H3 请求的默认入口。它负责：
+`h3max-creative-director` 是所有 H3 请求的默认入口。它负责：
 
 - 读取官方规范；
 - 检查用户素材和目标；
@@ -20,14 +20,14 @@
 
 ### 3. 规划层
 
-`minimax-h3-multishot-planner` 只负责镜头计划，不负责最终 H3 格式化。它以状态机方式询问镜头数量、全局节奏和每个镜头的内容，并要求逐镜确认。
+`h3max-multishot-planner` 只负责镜头计划，不负责最终 H3 格式化。它以状态机方式询问镜头数量、全局节奏和每个镜头的内容，并要求逐镜确认。
 
 ### 4. 最终格式化层
 
-- `minimax-h3-text-video-prompt`
-- `minimax-h3-reference-video-prompt`
-- `minimax-h3-keyframe-video-prompt`
-- `minimax-h3-prompt-reviewer`
+- `h3max-text-video-prompt`
+- `h3max-reference-video-prompt`
+- `h3max-keyframe-video-prompt`
+- `h3max-prompt-reviewer`
 
 这些 Skill 接收已经确认的创意方向或镜头计划，并输出符合官方结构的提示词。
 

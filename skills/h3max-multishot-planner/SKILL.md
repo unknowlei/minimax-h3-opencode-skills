@@ -1,6 +1,6 @@
 ---
-name: minimax-h3-multishot-planner
-description: "Non-skippable planning-only MiniMax H3 subskill used by minimax-h3-creative-director before final prompt formatting. Invoke when the user explicitly requests multiple shots, scenes, cuts, montage, or shot-by-shot design, or when a video of at least 10 seconds has no declared single-shot/multishot preference and the user accepts the director's multishot offer. After loading, it must ask shot count and then question the user about every shot in playback order before any final H3 formatting skill may run."
+name: h3max-multishot-planner
+description: "Non-skippable planning-only MiniMax H3 subskill used by h3max-creative-director before final prompt formatting. Invoke when the user explicitly requests multiple shots, scenes, cuts, montage, or shot-by-shot design, or when a video of at least 10 seconds has no declared single-shot/multishot preference and the user accepts the director's multishot offer. After loading, it must ask shot count and then question the user about every shot in playback order before any final H3 formatting skill may run."
 ---
 
 # MiniMax H3 Multishot Planner
@@ -24,7 +24,7 @@ No final specialist may run while any planned shot remains unasked or unconfirme
 
 ## Invocation Contract
 
-Enter only through `minimax-h3-creative-director`:
+Enter only through `h3max-creative-director`:
 
 - Enter immediately when the user explicitly requests multiple shots, scenes, cuts, a montage, a sequence, or shot-by-shot planning.
 - When effective duration is at least 10 seconds and the user has not chosen single-shot or multishot, let the director ask a binary multishot question. Enter only after the user accepts.
@@ -125,7 +125,7 @@ After all shots are confirmed:
 Present the complete plan in Chinese using the schema below. Ask the strict yes/no question: "是否接受这份多镜头方案？"
 
 - If no, ask an open-ended question identifying the shot and desired change, revise it, then reconfirm.
-- If yes, mark `multishot_plan_status: confirmed` and return the plan to `minimax-h3-creative-director`.
+- If yes, mark `multishot_plan_status: confirmed` and return the plan to `h3max-creative-director`.
 
 Only `multishot_plan_status: confirmed` releases the director's hard blocker and permits one final prompt-format specialist to load.
 

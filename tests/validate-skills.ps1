@@ -3,13 +3,15 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $skillsRoot = Join-Path $repoRoot 'skills'
 $expectedSkills = @(
-    'minimax-h3-creative-director',
-    'minimax-h3-multishot-planner',
-    'minimax-h3-text-video-prompt',
-    'minimax-h3-reference-video-prompt',
-    'minimax-h3-keyframe-video-prompt',
-    'minimax-h3-prompt-reviewer'
+    'h3max-creative-director',
+    'h3max-multishot-planner',
+    'h3max-text-video-prompt',
+    'h3max-reference-video-prompt',
+    'h3max-keyframe-video-prompt',
+    'h3max-prompt-reviewer'
 )
+$legacySkillPattern = 'minimax-h3-(?:creative-director|multishot-planner|text-video-prompt|reference-video-prompt|keyframe-video-prompt|prompt-reviewer)'
+$textExtensions = @('.json', '.md', '.ps1', '.py', '.sh', '.yaml', '.yml')
 
 function Assert-True {
     param(
@@ -67,6 +69,7 @@ foreach ($skillName in $expectedSkills) {
     Assert-True ($referenceFiles.Count -gt 0) "No reference file found for $skillName."
 
     $content = Read-Utf8 $skillFile
+    $agentContent = Read-Utf8 $agentFile
     Assert-True ($content.StartsWith("---`n") -or $content.StartsWith("---`r`n")) "$skillName has invalid YAML frontmatter start."
     $nameLine = @($content -split "`r?`n" | Where-Object { $_ -cmatch '^name:\s*' }) | Select-Object -First 1
     $declaredName = ($nameLine -creplace '^name:\s*', '').Trim().Trim('"').Trim("'")
@@ -75,14 +78,29 @@ foreach ($skillName in $expectedSkills) {
     Assert-True ($content -match '(?i)at least five') "$skillName does not enforce at least five non-binary options."
     Assert-True ((Get-LineCount -Text $content) -lt 500) "$skillName/SKILL.md must stay under 500 lines."
     Assert-True ($content.Contains('In Codex')) "$skillName is missing Codex question-transport guidance."
+    Assert-True ($agentContent.Contains("`$$skillName")) "$skillName/agents/openai.yaml must invoke `$$skillName."
+}
+
+Write-Host 'Checking for legacy skill identifiers...'
+
+$textFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Force |
+    Where-Object {
+        $_.FullName -notmatch '[\\/]\.git[\\/]' -and
+        $textExtensions -contains $_.Extension.ToLowerInvariant()
+    }
+
+foreach ($file in $textFiles) {
+    $content = Read-Utf8 $file.FullName
+    $legacyMatch = [regex]::Match($content, $legacySkillPattern)
+    Assert-True (-not $legacyMatch.Success) "Legacy skill identifier '$($legacyMatch.Value)' found in $($file.FullName)."
 }
 
 Write-Host 'Validating cross-skill workflow guards...'
 
-$director = Read-Utf8 (Join-Path $skillsRoot 'minimax-h3-creative-director\SKILL.md')
-$planner = Read-Utf8 (Join-Path $skillsRoot 'minimax-h3-multishot-planner\SKILL.md')
+$director = Read-Utf8 (Join-Path $skillsRoot 'h3max-creative-director\SKILL.md')
+$planner = Read-Utf8 (Join-Path $skillsRoot 'h3max-multishot-planner\SKILL.md')
 
-foreach ($skillName in $expectedSkills | Where-Object { $_ -ne 'minimax-h3-creative-director' }) {
+foreach ($skillName in $expectedSkills | Where-Object { $_ -ne 'h3max-creative-director' }) {
     Assert-True ($director.Contains($skillName)) "Director does not reference downstream skill $skillName."
 }
 

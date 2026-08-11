@@ -1,6 +1,6 @@
 ---
-name: minimax-h3-text-video-prompt
-description: "Downstream MiniMax H3 specialist for professional text-to-video (T2VA) prompts using the official three-field format. Use after minimax-h3-creative-director routes a request with no image, video, or audio reference asset, or when this skill is explicitly invoked for a text-only idea, script, or storyboard requiring an audiovisual timeline and Chinese translation."
+name: h3max-text-video-prompt
+description: "Downstream MiniMax H3 specialist for professional text-to-video (T2VA) prompts using the official three-field format. Use after h3max-creative-director routes a request with no image, video, or audio reference asset, or when this skill is explicitly invoked for a text-only idea, script, or storyboard requiring an audiovisual timeline and Chinese translation."
 ---
 
 # MiniMax H3 Text-to-Video Prompt
@@ -9,7 +9,7 @@ Turn a text-only video concept into a precise MiniMax H3 T2VA timeline. Write ob
 
 ## Routing Contract
 
-New MiniMax H3 requests should enter through `minimax-h3-creative-director`. If invoked directly, apply the official authority below and proceed without requiring a second routing round. Redirect to the keyframe or full-reference specialist when supplied assets materially control the result.
+New MiniMax H3 requests should enter through `h3max-creative-director`. If invoked directly, apply the official authority below and proceed without requiring a second routing round. Redirect to the keyframe or full-reference specialist when supplied assets materially control the result.
 
 ## Official Format Authority
 
