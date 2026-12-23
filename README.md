@@ -2,6 +2,8 @@
 
 一套面向 OpenCode 的 MiniMax H3 视频提示词 Skill 系统。它把官方提示词规范、创意导演、模式路由、多镜头规划、最终提示词生成和提示词审查组合成一条完整工作流。
 
+这是独立社区项目，不是 MiniMax 或 OpenCode 的官方工具。它负责规划和编写提示词，不包含模型权重，也不会直接生成视频。
+
 ## 安装
 
 把下面这个 GitHub 链接发给你的 AI，让它阅读仓库中的 `AGENTS.md` 并自动完成安装：
@@ -22,6 +24,8 @@ https://github.com/unknowlei/minimax-h3-opencode-skills
 ```text
 使用 minimax-h3-creative-director 帮我制作一个 MiniMax H3 视频提示词。
 ```
+
+不使用 AI 安装时，见 [手动安装与验证](docs/install.md)；其中包含 Windows、macOS 和 Linux 的目录位置、上游依赖和排错步骤。
 
 ## Skill 组成
 
@@ -78,3 +82,8 @@ flowchart TD
 ```powershell
 pwsh -File .\tests\validate-skills.ps1
 ```
+
+## 开源与维护
+
+- 本仓库原创内容采用 [MIT 许可证](LICENSE)。MiniMax 官方 [h3-prompt-writing](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing) 不随本仓库分发，使用与授权以官方上游为准。
+- 查看 [贡献指南](CONTRIBUTING.md)、[安全报告](SECURITY.md) 与 [更新记录](CHANGELOG.md)。
